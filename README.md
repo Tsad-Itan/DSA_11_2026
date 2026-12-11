@@ -4,7 +4,7 @@ A role-based Java desktop application for managing bus routes and stops and esti
 
 Final project for **CIT10333P – Data Structures and Algorithms**
 College of Information Technology, University of Negros Occidental – Recoletos
-Authors: Cataluna, Ruth Ann D. · Cruz, Chad Ethan C. · Estilo, Richard D. (BSIT K21)
+Author: Chad Ethan C. · (BSIT K21)
 Instructor: Maxil S. Urocay, MSCS Candidate
 
 ---
