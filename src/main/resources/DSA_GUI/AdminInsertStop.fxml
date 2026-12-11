@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="app-root" prefWidth="1100.0" prefHeight="700.0" fx:controller="DSA_GUI.AdminInsertStopController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="topbar">
+         <BorderPane.margin>
+            <Insets top="20.0" right="24.0" bottom="0.0" left="24.0"/>
+         </BorderPane.margin>
+         <children>
+            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#handleBack" styleClass="ghost-button" text="←  Back"/>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="page-title" text="Insert Stop"/>
+                  <Label styleClass="muted" text="Add a stop at the start, middle or end of a route"/>
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label styleClass="chip" text="Administrator"/>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <HBox spacing="20.0">
+         <padding>
+            <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+         </padding>
+         <children>
+            <VBox spacing="12.0" styleClass="card" prefWidth="400.0" minWidth="360.0" maxWidth="400.0">
+               <children>
+                  <Label styleClass="section-title" text="Where does it go?"/>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="ROUTE"/>
+                        <ComboBox fx:id="cmbRoute" maxWidth="Infinity" promptText="Select a route" onAction="#handleRouteSelected"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="POSITION"/>
+                        <ComboBox fx:id="cmbPosition" maxWidth="Infinity" promptText="Choose a position" onAction="#handlePositionSelected"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="STOP NAME"/>
+                        <TextField fx:id="txtStopName" promptText="New stop name"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="DISTANCE FROM PREVIOUS STOP (KM)"/>
+                        <TextField fx:id="txtDistFrom" promptText="km"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="DISTANCE TO NEXT STOP (KM)"/>
+                        <TextField fx:id="txtDistTo" promptText="km"/>
+                     </children>
+                  </VBox>
+                  <Label fx:id="lblHint" styleClass="muted" wrapText="true"/>
+                  <Button fx:id="btnInsert" mnemonicParsing="false" onAction="#handleInsert" styleClass="primary-button" text="Insert Stop" maxWidth="Infinity"/>
+                  <Label fx:id="lblStatus" styleClass="status" wrapText="true"/>
+               </children>
+            </VBox>
+            <VBox spacing="12.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="section-title" text="Current stops"/>
+                  <ListView fx:id="listStops" VBox.vgrow="ALWAYS"/>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+</BorderPane>

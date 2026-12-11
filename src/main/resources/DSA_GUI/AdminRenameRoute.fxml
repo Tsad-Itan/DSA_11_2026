@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="app-root" prefWidth="1100.0" prefHeight="700.0" fx:controller="DSA_GUI.AdminRenameRouteController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="topbar">
+         <BorderPane.margin>
+            <Insets top="20.0" right="24.0" bottom="0.0" left="24.0"/>
+         </BorderPane.margin>
+         <children>
+            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#handleBack" styleClass="ghost-button" text="←  Back"/>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="page-title" text="Rename Route"/>
+                  <Label styleClass="muted" text="Change a route name and keep its stops"/>
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label styleClass="chip" text="Administrator"/>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <StackPane>
+         <padding>
+            <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+         </padding>
+         <children>
+            <VBox spacing="14.0" styleClass="card" maxWidth="560.0" maxHeight="-Infinity">
+               <children>
+                  <Label styleClass="section-title" text="Rename"/>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="ROUTE"/>
+                        <ComboBox fx:id="cmbRoute" maxWidth="Infinity" promptText="Select a route"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="NEW NAME"/>
+                        <TextField fx:id="txtNewName" promptText="Enter the new name"/>
+                     </children>
+                  </VBox>
+                  <Button fx:id="btnRename" mnemonicParsing="false" onAction="#handleRename" styleClass="primary-button" text="Rename" maxWidth="Infinity"/>
+                  <Label fx:id="lblStatus" styleClass="status" wrapText="true"/>
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+   </center>
+</BorderPane>

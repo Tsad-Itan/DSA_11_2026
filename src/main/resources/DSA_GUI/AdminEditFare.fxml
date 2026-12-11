@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="app-root" prefWidth="1100.0" prefHeight="700.0" fx:controller="DSA_GUI.AdminEditFareController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="topbar">
+         <BorderPane.margin>
+            <Insets top="20.0" right="24.0" bottom="0.0" left="24.0"/>
+         </BorderPane.margin>
+         <children>
+            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#handleBack" styleClass="ghost-button" text="←  Back"/>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="page-title" text="Edit Fare"/>
+                  <Label styleClass="muted" text="Set the single fare rule used for every trip"/>
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label styleClass="chip" text="Administrator"/>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <HBox alignment="TOP_CENTER" spacing="20.0">
+         <padding>
+            <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+         </padding>
+         <children>
+            <VBox spacing="14.0" styleClass="card" prefWidth="440.0" maxWidth="440.0" maxHeight="-Infinity">
+               <children>
+                  <Label styleClass="section-title" text="Fare rule"/>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="BASE FARE (PHP)"/>
+                        <TextField fx:id="txtBaseFare" promptText="13.00"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="BASE DISTANCE (KM)"/>
+                        <TextField fx:id="txtBaseDistance" promptText="4.0"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="RATE PER KM BEYOND BASE (PHP)"/>
+                        <TextField fx:id="txtRatePerKm" promptText="2.00"/>
+                     </children>
+                  </VBox>
+                  <Button fx:id="btnSave" mnemonicParsing="false" onAction="#handleSave" styleClass="primary-button" text="Save Fare Rule" maxWidth="Infinity"/>
+                  <Label fx:id="lblStatus" styleClass="status" wrapText="true"/>
+               </children>
+            </VBox>
+            <VBox spacing="10.0" styleClass="card-primary" prefWidth="340.0" minWidth="300.0" maxWidth="340.0" maxHeight="-Infinity">
+               <children>
+                  <Label styleClass="on-primary" text="How the fare is computed"/>
+                  <Label styleClass="fare-big" text="fare = base fare" wrapText="true"/>
+                  <Label styleClass="on-primary-muted" text="If the trip is longer than the base distance, every extra kilometre is charged at the rate per km and added to the base fare." wrapText="true"/>
+                  <Label styleClass="on-primary-muted" text="Changes apply immediately to Route and Fare Search and View Fare." wrapText="true"/>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+</BorderPane>

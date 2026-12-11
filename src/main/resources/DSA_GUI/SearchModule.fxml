@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="app-root" prefWidth="1100.0" prefHeight="700.0" fx:controller="DSA_GUI.SearchController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="topbar">
+         <BorderPane.margin>
+            <Insets top="20.0" right="24.0" bottom="0.0" left="24.0"/>
+         </BorderPane.margin>
+         <children>
+            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#handleBack" styleClass="ghost-button" text="←  Back"/>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="page-title" text="Route and Fare Search"/>
+                  <Label styleClass="muted" text="Pick a route, a boarding stop and a drop-off stop"/>
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label styleClass="chip" text="Commuter"/>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <HBox spacing="20.0">
+         <padding>
+            <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+         </padding>
+         <children>
+            <VBox spacing="14.0" styleClass="card" prefWidth="420.0" minWidth="380.0" maxWidth="420.0">
+               <children>
+                  <Label styleClass="section-title" text="Plan your trip"/>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="ROUTE"/>
+                        <ComboBox fx:id="cmbRoute" maxWidth="Infinity" promptText="Select a route" onAction="#handleRouteSelected"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="BOARDING POINT"/>
+                        <ComboBox fx:id="cmbStart" maxWidth="Infinity" promptText="Select a stop" onAction="#handleStartSelected"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="DROP-OFF POINT"/>
+                        <ComboBox fx:id="cmbDropOff" maxWidth="Infinity" promptText="Select a stop"/>
+                     </children>
+                  </VBox>
+                  <Button fx:id="btnSearch" mnemonicParsing="false" onAction="#handleSearch" styleClass="primary-button" text="Search Details" maxWidth="Infinity"/>
+               </children>
+            </VBox>
+            <VBox spacing="14.0" styleClass="card-primary" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="on-primary" text="Trip Details" style="-fx-font-size: 20px;"/>
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label styleClass="on-primary-muted" text="ROUTE"/>
+                        <Label fx:id="SearchedRoute" styleClass="result-value" text="-" wrapText="true"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label styleClass="on-primary-muted" text="BOARDING POINT"/>
+                        <Label fx:id="SearchedBoard" styleClass="result-value" text="-" wrapText="true"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label styleClass="on-primary-muted" text="DROP-OFF POINT"/>
+                        <Label fx:id="SearchedDrop" styleClass="result-value" text="-" wrapText="true"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label styleClass="on-primary-muted" text="TRAVEL DISTANCE"/>
+                        <Label fx:id="TraveledDistance" styleClass="result-value" text="-" wrapText="true"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label styleClass="on-primary-muted" text="ESTIMATED FARE"/>
+                        <Label fx:id="EstimatedFare" styleClass="fare-big" text="-" wrapText="true"/>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+</BorderPane>

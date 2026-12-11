@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="app-root" prefWidth="1100.0" prefHeight="700.0" fx:controller="DSA_GUI.AdminAppearanceController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="topbar">
+         <BorderPane.margin>
+            <Insets top="20.0" right="24.0" bottom="0.0" left="24.0"/>
+         </BorderPane.margin>
+         <children>
+            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#handleBack" styleClass="ghost-button" text="←  Back"/>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="page-title" text="Appearance"/>
+                  <Label styleClass="muted" text="Choose the system primary colour"/>
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label styleClass="chip" text="Administrator"/>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <HBox alignment="TOP_CENTER" spacing="20.0">
+         <padding>
+            <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+         </padding>
+         <children>
+            <VBox spacing="16.0" styleClass="card" prefWidth="640.0" maxWidth="640.0" maxHeight="-Infinity">
+               <children>
+                  <Label styleClass="section-title" text="Primary colour"/>
+                  <Label styleClass="muted" text="Pick the accent colour used across every screen. The change is applied at once and remembered the next time the program starts." wrapText="true"/>
+                  <HBox spacing="18.0" alignment="CENTER">
+                     <children>
+                        <Button fx:id="btnThemeGreen" mnemonicParsing="false" onAction="#handleThemeGreen" styleClass="swatch" contentDisplay="GRAPHIC_ONLY">
+                           <graphic>
+                              <VBox alignment="CENTER" prefWidth="180.0" spacing="12.0">
+                                 <padding>
+                                    <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
+                                 </padding>
+                                 <children>
+                                    <Region prefHeight="96.0" style="-fx-background-radius: 18; -fx-background-color: linear-gradient(to bottom right, #8CC63F, #4C7F12);"/>
+                                    <Label styleClass="section-title" text="Apple Green"/>
+                                 </children>
+                              </VBox>
+                           </graphic>
+                        </Button>
+                        <Button fx:id="btnThemeBlue" mnemonicParsing="false" onAction="#handleThemeBlue" styleClass="swatch" contentDisplay="GRAPHIC_ONLY">
+                           <graphic>
+                              <VBox alignment="CENTER" prefWidth="180.0" spacing="12.0">
+                                 <padding>
+                                    <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
+                                 </padding>
+                                 <children>
+                                    <Region prefHeight="96.0" style="-fx-background-radius: 18; -fx-background-color: linear-gradient(to bottom right, #2F80C9, #08406F);"/>
+                                    <Label styleClass="section-title" text="Marine Blue"/>
+                                 </children>
+                              </VBox>
+                           </graphic>
+                        </Button>
+                        <Button fx:id="btnThemeRed" mnemonicParsing="false" onAction="#handleThemeRed" styleClass="swatch" contentDisplay="GRAPHIC_ONLY">
+                           <graphic>
+                              <VBox alignment="CENTER" prefWidth="180.0" spacing="12.0">
+                                 <padding>
+                                    <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
+                                 </padding>
+                                 <children>
+                                    <Region prefHeight="96.0" style="-fx-background-radius: 18; -fx-background-color: linear-gradient(to bottom right, #FF8A84, #D94A43);"/>
+                                    <Label styleClass="section-title" text="Pastel Red"/>
+                                 </children>
+                              </VBox>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <HBox spacing="10.0" alignment="CENTER_LEFT">
+                     <children>
+                        <Label styleClass="field-label" text="CURRENT"/>
+                        <Label fx:id="lblCurrent" styleClass="chip"/>
+                     </children>
+                  </HBox>
+                  <Label fx:id="lblStatus" styleClass="status" wrapText="true"/>
+               </children>
+            </VBox>
+            <VBox spacing="10.0" styleClass="card-primary" prefWidth="340.0" maxWidth="340.0" maxHeight="-Infinity">
+               <children>
+                  <Label styleClass="on-primary" text="Live preview"/>
+                  <Label styleClass="fare-big" text="Distance-based fares" wrapText="true"/>
+                  <Label styleClass="on-primary-muted" text="Buttons, charts, highlights and gradients follow the chosen colour." wrapText="true"/>
+                  <Button mnemonicParsing="false" styleClass="light-button" text="Sample button"/>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+</BorderPane>

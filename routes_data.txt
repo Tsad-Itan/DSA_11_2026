@@ -1,0 +1,11 @@
+ROUTE|Route A: Bacolod - Ma-ao
+STOP|Bacolod Terminal|0.0
+STOP|Talisay Junction|5.0
+STOP|Silay Crossing|4.0
+STOP|Victorias Plaza|6.0
+STOP|Ma-ao Terminal|7.5
+ROUTE|Route B: Ma-ao - Libertad
+STOP|Ma-ao Terminal|0.0
+STOP|Victorias Plaza|7.5
+STOP|Bacolod Libertad|5.0
+ROUTE|Void1

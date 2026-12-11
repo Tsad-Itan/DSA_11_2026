@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="app-root" prefWidth="1100.0" prefHeight="700.0" fx:controller="DSA_GUI.CommuterViewFareController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="topbar">
+         <BorderPane.margin>
+            <Insets top="20.0" right="24.0" bottom="0.0" left="24.0"/>
+         </BorderPane.margin>
+         <children>
+            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#handleBack" styleClass="ghost-button" text="←  Back"/>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="page-title" text="View Fare"/>
+                  <Label styleClass="muted" text="The rule behind every estimate"/>
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label styleClass="chip" text="Commuter"/>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="20.0" alignment="TOP_CENTER">
+         <padding>
+            <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+         </padding>
+         <children>
+            <HBox spacing="16.0">
+               <children>
+                  <VBox spacing="4.0" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                     <children>
+                        <Label styleClass="stat-label" text="BASE FARE"/>
+                        <Label fx:id="lblBaseFare" styleClass="stat-value" text="-"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                     <children>
+                        <Label styleClass="stat-label" text="COVERS UP TO"/>
+                        <Label fx:id="lblBaseDistance" styleClass="stat-value" text="-"/>
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                     <children>
+                        <Label styleClass="stat-label" text="RATE PER EXTRA KM"/>
+                        <Label fx:id="lblRatePerKm" styleClass="stat-value" text="-"/>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox spacing="10.0" styleClass="card-primary">
+               <children>
+                  <Label styleClass="on-primary" text="How your fare is estimated"/>
+                  <Label styleClass="fare-big" text="Base fare + extra km x rate" wrapText="true"/>
+                  <Label styleClass="on-primary-muted" text="Trips within the covered distance cost the base fare. Every extra kilometre is added at the rate shown above. Use Route and Fare Search to see the exact amount for your trip." wrapText="true"/>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

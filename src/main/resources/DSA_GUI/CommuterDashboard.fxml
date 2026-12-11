@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="app-root" prefWidth="1100.0" prefHeight="700.0" fx:controller="DSA_GUI.Commuter_DashboardController">
+   <left>
+      <VBox spacing="4.0" styleClass="sidebar" prefWidth="230.0" minWidth="210.0">
+         <BorderPane.margin>
+            <Insets top="24.0" right="0.0" bottom="24.0" left="24.0"/>
+         </BorderPane.margin>
+         <children>
+            <Label styleClass="sidebar-brand" text="BUS ROUTE NAV"/>
+            <Label styleClass="muted" text="Commuter"/>
+            <Region prefHeight="12.0"/>
+            <Button maxWidth="Infinity" mnemonicParsing="false" styleClass="nav-active" text="Dashboard"/>
+            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#handleViewRoutes" styleClass="nav-button" text="View Routes"/>
+            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#switchToSearch" styleClass="nav-button" text="Route and Fare Search"/>
+            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#handleKeywordSearch" styleClass="nav-button" text="Keyword Search"/>
+            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#handleViewFare" styleClass="nav-button" text="View Fare"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button fx:id="btnLogout" mnemonicParsing="false" onAction="#handleLogout" styleClass="dark-button" text="Log Out" maxWidth="Infinity"/>
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="transparent-scroll">
+         <BorderPane.margin>
+            <Insets top="24.0" right="24.0" bottom="24.0" left="12.0"/>
+         </BorderPane.margin>
+         <content>
+            <VBox spacing="20.0">
+               <padding>
+                  <Insets top="0.0" right="4.0" bottom="4.0" left="4.0"/>
+               </padding>
+               <children>
+                  <HBox spacing="12.0" alignment="CENTER_LEFT">
+                     <children>
+                        <HBox spacing="0.0">
+                           <children>
+                              <Label styleClass="hero-title" text="Welcome back, "/>
+                              <Label fx:id="lblWelcome" styleClass="hero-title-muted" text="User"/>
+                           </children>
+                        </HBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label styleClass="chip" text="Commuter"/>
+                     </children>
+                  </HBox>
+                  <HBox spacing="16.0">
+                     <children>
+                        <VBox spacing="4.0" styleClass="stat-card-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label styleClass="on-primary-muted" text="REGISTERED ROUTES"/>
+                              <Label fx:id="lblRouteCount" styleClass="stat-value-light" text="0"/>
+                           </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label styleClass="stat-label" text="REGISTERED STOPS"/>
+                              <Label fx:id="lblStopCount" styleClass="stat-value" text="0"/>
+                           </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label styleClass="stat-label" text="COMMUTERS"/>
+                              <Label fx:id="lblCommuterCount" styleClass="stat-value" text="0"/>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox spacing="20.0">
+                     <children>
+                        <VBox spacing="8.0" styleClass="card-primary" prefWidth="340.0" minWidth="300.0" maxWidth="340.0">
+                           <children>
+                              <Label styleClass="on-primary-muted" text="Current fare rule"/>
+                              <Label fx:id="lblFareRule" styleClass="fare-big" text="PHP 13.00"/>
+                              <Label fx:id="lblFareDetail" styleClass="on-primary" wrapText="true"/>
+                              <Region VBox.vgrow="ALWAYS"/>
+                              <Button fx:id="btnFareCta" mnemonicParsing="false" onAction="#switchToSearch" styleClass="light-button" text="Plan a trip"/>
+                           </children>
+                        </VBox>
+                        <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label styleClass="section-title" text="Routes at a glance"/>
+                              <ListView fx:id="lstRoutes" prefHeight="250.0"/>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

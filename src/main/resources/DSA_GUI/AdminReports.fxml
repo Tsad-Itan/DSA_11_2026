@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="app-root" prefWidth="1100.0" prefHeight="700.0" fx:controller="DSA_GUI.AdminReportsController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="topbar">
+         <BorderPane.margin>
+            <Insets top="20.0" right="24.0" bottom="0.0" left="24.0"/>
+         </BorderPane.margin>
+         <children>
+            <Button fx:id="btnMenu" mnemonicParsing="false" onAction="#handleBack" styleClass="ghost-button" text="←  Back"/>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="page-title" text="Reports"/>
+                  <Label styleClass="muted" text="Route and fare analytics"/>
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label styleClass="chip" text="Administrator"/>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="transparent-scroll">
+         <content>
+            <VBox spacing="20.0">
+               <padding>
+                  <Insets top="8.0" right="8.0" bottom="8.0" left="24.0"/>
+               </padding>
+               <children>
+                  <HBox spacing="16.0">
+                     <children>
+                        <VBox spacing="4.0" styleClass="stat-card-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label styleClass="on-primary-muted" text="ROUTES"/>
+                              <Label fx:id="lblRoutes" styleClass="stat-value-light" text="0"/>
+                           </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label styleClass="stat-label" text="TOTAL STOPS"/>
+                              <Label fx:id="lblStops" styleClass="stat-value" text="0"/>
+                           </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label styleClass="stat-label" text="LONGEST ROUTE"/>
+                              <Label fx:id="lblLongest" styleClass="stat-value" text="0"/>
+                           </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label styleClass="stat-label" text="AVG STOPS PER ROUTE"/>
+                              <Label fx:id="lblAverage" styleClass="stat-value" text="0"/>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox spacing="20.0">
+                     <children>
+                        <VBox spacing="8.0" styleClass="card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label styleClass="section-title" text="Stops per route"/>
+                              <BarChart fx:id="chartStops" animated="false" legendVisible="false" prefHeight="270.0" categoryGap="26.0" barGap="4.0">
+                                 <xAxis>
+                                    <CategoryAxis side="BOTTOM"/>
+                                 </xAxis>
+                                 <yAxis>
+                                    <NumberAxis side="LEFT" label="stops"/>
+                                 </yAxis>
+                              </BarChart>
+                           </children>
+                        </VBox>
+                        <VBox spacing="8.0" styleClass="card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label styleClass="section-title" text="Route length"/>
+                              <BarChart fx:id="chartDistance" animated="false" legendVisible="false" prefHeight="270.0" categoryGap="26.0" barGap="4.0">
+                                 <xAxis>
+                                    <CategoryAxis side="BOTTOM"/>
+                                 </xAxis>
+                                 <yAxis>
+                                    <NumberAxis side="LEFT" label="km"/>
+                                 </yAxis>
+                              </BarChart>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <VBox spacing="10.0" styleClass="card">
+                     <children>
+                        <Label styleClass="section-title" text="Fare table"/>
+                        <Label styleClass="muted" text="Estimated fare for sample distances under the current fare rule." wrapText="true"/>
+                        <ListView fx:id="lstFareTable" prefHeight="230.0"/>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>
